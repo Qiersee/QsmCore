@@ -85,7 +85,8 @@ val verifySourceArchive = tasks.register("verifySourceArchive") {
                 "gradlew", ".gitignore", ".gitattributes", "consumer/build.gradle.kts",
                 "consumer/settings.gradle.kts", "consumer/gradle.properties",
                 "src/main/kotlin/app/qsmcore/QsmCore.kt", "qsmcore-android/build.gradle.kts",
-                "docs/api.md", "docs/android.md", "docs/provider.md", "docs/release.md", "docs/device-checks.md",
+                "docs/api.md", "docs/android.md", "docs/provider.md", "docs/provider_CN.md", "docs/release.md",
+                "consumer/src/main/kotlin/example/ExampleProvider.kt", "src/main/kotlin/app/qsmcore/catalog/ProviderCapabilities.kt", "docs/device-checks.md",
             ) + listOf("LICENSE", "NOTICE").filter { file(it).isFile }
             for (entry in zip.entries()) {
                 if (entry.isDirectory) continue

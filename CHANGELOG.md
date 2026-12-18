@@ -1,6 +1,13 @@
 # Change log
 
-## 0.1.0-beta.1 · Local release candidate
+## 0.2.0-beta.1
+
+- Added optional DescribedMusicProvider and QsmCore.capabilities for discovery without network requests.
+- LibraryProvider and MediaStoreProvider declare supported operations. Existing MusicProvider implementations still work.
+- Added a standalone adapter fixture and [English](docs/provider.md) and [Chinese](docs/provider_CN.md) integration guides.
+- Consumers should update both SDK coordinates together. Commercial service clients remain app-owned.
+
+## 0.1.0-beta.1
 
 - Licensed original code under Apache-2.0 and retained the QsMusic MIT notice.
 - Added a standalone Kotlin/JVM build and an optional Android artifact.

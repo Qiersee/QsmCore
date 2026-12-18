@@ -1,6 +1,6 @@
 # Android playback
 
-The `app.qsmcore:qsmcore-android:0.1.0-beta.1` AAR depends on the JVM SDK, Media3
+The `app.qsmcore:qsmcore-android:0.2.0-beta.1` AAR depends on the JVM SDK, Media3
 Common and DataSource 1.11.1, and Kotlin coroutines for Android. Add Media3 ExoPlayer
 1.11.1 in the application if it owns the player. Compile with API 37 and Java 17.
 The AAR declares no permissions, activities or services.

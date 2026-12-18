@@ -3,7 +3,7 @@ plugins {
     application
 }
 
-val sdk = "app.qsmcore:qsmcore:0.1.0-beta.1"
+val sdk = "app.qsmcore:qsmcore:0.2.0-beta.1"
 dependencies { implementation(sdk) }
 
 application { mainClass.set("example.MainKt") }

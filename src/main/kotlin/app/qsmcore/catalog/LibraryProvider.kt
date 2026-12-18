@@ -19,7 +19,10 @@ class LibraryProvider(
     override val id: String,
     entries: Iterable<LibraryEntry>,
     playlists: Iterable<Playlist> = emptyList(),
-) : MusicProvider {
+) : DescribedMusicProvider {
+    override val capabilities: Set<ProviderCapability>
+        get() = ProviderCapability.entries.toSet()
+
     private val items = linkedMapOf<String, LibraryEntry>()
     private val lists = linkedMapOf<String, Playlist>()
     @Volatile private var index: List<Pair<Track, String>>? = null

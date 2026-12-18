@@ -42,6 +42,13 @@ class QsmCore(
 
     val sources: List<String> get() = registry.keys.toList()
 
+    /** Optional operations, or null for an undeclared provider. This does not authorize playback. */
+    @Throws(ProviderException::class)
+    fun capabilities(source: String): Set<ProviderCapability>? {
+        val provider = registry[source] ?: throw ProviderException(Failure.UnknownProvider)
+        return (provider as? DescribedMusicProvider)?.capabilities?.toSet()
+    }
+
     /**
      * Results are interleaved in [sources] order. [priority] chooses the primary version.
      * Inspect [SearchResult.failures] even when some providers returned matches.

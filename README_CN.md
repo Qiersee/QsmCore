@@ -1,16 +1,18 @@
 # QsmCore
 
-[English](README.md) · [API 手册](docs/api.md) · [Android 接入](docs/android.md) · [自定义音源](docs/provider.md)
+[English](README.md) · [API 手册](docs/api.md) · [Android 接入](docs/android.md) · [自定义音源](docs/provider_CN.md)
 
-**用 Kotlin 构建多音源音乐播放器。** QsmCore 从 QsMusic 中独立出来，把不同曲库的搜索结果、播放队列和歌词同步放在同一套接口下。你可以先接入本地音乐，再为有权访问的曲库实现 [MusicProvider](docs/provider.md)。
+**用 Kotlin 构建多音源音乐播放器。** QsmCore 从 QsMusic 中独立出来，把不同曲库的搜索结果、播放队列和歌词同步放在同一套接口下。你可以先接入本地音乐，再为有权访问的曲库实现 [MusicProvider](docs/provider_CN.md)。
 
-当前版本为 **0.1.0-beta.1**。示例内置两个本地合成音源，可以离线体验搜索、切源和歌词同步。商业平台客户端、登录和授权由接入应用提供。
+当前版本为 **0.2.0-beta.1**。示例内置两个本地合成音源，可以离线体验搜索、切源和歌词同步。商业平台客户端、登录和授权由接入应用提供。
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
 | 并行搜索多个曲库，保留同曲的不同版本 | [Kotlin/JVM 内核](docs/api.md) |
 | 在 Android 读取设备音乐，按需解析音频地址 | [MediaStore 与 Media3](docs/android.md) |
-| 给自己的播放器接入新曲库 | [编写音源](docs/provider.md) · [独立消费示例](consumer) |
+| 给自己的播放器接入新曲库 | [编写音源](docs/provider_CN.md) · [独立消费示例](consumer) |
+
+**接入自己的音源**　[中文接入规范](docs/provider_CN.md) · [可复制模板](consumer/src/main/kotlin/example/ExampleProvider.kt) · [运行检查](consumer/src/main/kotlin/example/Main.kt)
 
 ## 第一次运行
 
@@ -45,7 +47,7 @@ macOS 和 Linux 使用 `./gradlew :sample:run`。打开 `sample/build/qsmcore-de
 
 评审包输出到 `build/review`，本地 Maven 仓库位于 `build/repository`。只构建 JVM 版可使用 `.\gradlew.bat review`。如官方仓库连接不稳定，可在首次构建时显式传入 `-PuseMirrors=true`，优先查询阿里云镜像。
 
-安装 `build/review/qsmcore-0.1.0-beta.1-demo.apk`（Android 8 及以上），播放第一首并拖到第 9 秒。点曲名旁的「录音室」切到「典藏」，旋律降低一个八度，播放进度保持不变。
+安装 `build/review/qsmcore-0.2.0-beta.1-demo.apk`（Android 8 及以上），播放第一首并拖到第 9 秒。点曲名旁的「录音室」切到「典藏」，旋律降低一个八度，播放进度保持不变。
 
 ## 在自己的项目里接入
 
@@ -66,12 +68,12 @@ repositories {
 
 ```kotlin
 dependencies {
-    implementation("app.qsmcore:qsmcore-android:0.1.0-beta.1")
+    implementation("app.qsmcore:qsmcore-android:0.2.0-beta.1")
     implementation("androidx.media3:media3-exoplayer:1.11.1")
 }
 ```
 
-只用 JVM 内核时，依赖 `app.qsmcore:qsmcore:0.1.0-beta.1` 即可。
+只用 JVM 内核时，依赖 `app.qsmcore:qsmcore:0.2.0-beta.1` 即可。
 
 ### 播放本地曲库中的歌曲
 
@@ -95,7 +97,7 @@ suspend fun playLocal(resolver: ContentResolver, player: Player, query: String) 
 
 ## 分工与边界
 
-音源可实现 [MusicProvider](docs/provider.md) 接口。具体平台的授权、请求和账号数据保留在应用一侧。SDK 不携带商业平台的登录凭据或私有客户端。
+音源可实现 [MusicProvider](docs/provider_CN.md) 接口。具体平台的授权、请求和账号数据保留在应用一侧。SDK 不携带商业平台的登录凭据或私有客户端。
 
 当前提供 Kotlin/JVM 与 Android 库。使用方升级版本并重新构建后获得新内核。已安装的应用仍需走自己的更新渠道。其他平台、独立热更新和商业音源插件暂未交付。
 

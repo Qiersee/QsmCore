@@ -1,7 +1,7 @@
 # QsmCore runtime dependencies
 
 This inventory covers the external components Gradle resolved for the desktop sample,
-the Android library and the Android demo in 0.1.0-beta.1. The rows include metadata
+the Android library and the Android demo in 0.2.0-beta.1. The rows include metadata
 modules, version alignment and empty compatibility artifacts. They describe the dependency
 graphs. Applications package only the code and resources selected by their build.
 

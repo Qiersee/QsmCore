@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
 class MediaStoreProvider private constructor(
     val tracks: List<Track>,
     private val provider: LibraryProvider,
-) : MusicProvider by provider {
+) : DescribedMusicProvider by provider {
     override suspend fun search(query: String): List<Track> = withContext(Dispatchers.Default) {
         provider.search(query)
     }

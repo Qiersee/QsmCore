@@ -14,6 +14,7 @@ host jobs on teardown, then close any clients owned by your application.
 | --- | --- |
 | `MediaId(provider, id)` | Provider names match `[a-z][a-z0-9._-]{0,63}`. The nonblank local ID is opaque and can contain colons. Use `MediaId.parse` for the serialized key. |
 | `Track` | A recording with artists, optional album and artwork. Duration zero means unknown. |
+| `core.capabilities(source)` | Snapshot of [optional operations](provider.md), empty for search only, null for undeclared providers. Unknown IDs throw ProviderException with UnknownProvider. |
 | `core.sources` | Provider IDs in registration order. Duplicate IDs are rejected. |
 | `core.track(key)` | Fetch one track. A different returned key is an invalid response. |
 | `core.album(key)` / `core.artist(key)` | Details with same-provider track lists. An artist's local ID is scoped to the track provider. |

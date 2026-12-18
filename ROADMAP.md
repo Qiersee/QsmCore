@@ -1,8 +1,8 @@
 # Roadmap
 
-## Before public beta
+## Before stable distribution
 
-- Confirm the repository, publishing namespace and attribution.
+- Confirm a remote Maven namespace and review attribution for future artifacts.
 - Review transitive runtime notices for the SDK and sample binaries.
 - Exercise device permission changes, physical audio routes, foreground playback services and interruptions.
 - Confirm that an external developer can set up the consumer from the review archives.

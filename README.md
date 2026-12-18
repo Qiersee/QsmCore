@@ -4,13 +4,15 @@
 
 **Build a Kotlin music player that searches multiple catalogs and keeps your place when you switch sources.** QsmCore extracts search, playback queues and timed lyrics from QsMusic into a standalone Kotlin/JVM library with Android adapters.
 
-**0.1.0-beta.1** includes two local demo providers that synthesize the same music in different octaves. Your app supplies commercial service clients, sign-in and access policies.
+**0.2.0-beta.1** includes two local demo providers that synthesize the same music in different octaves. Your app supplies commercial service clients, sign-in and access policies.
 
 | Goal | Start here |
 | --- | --- |
 | Search catalogs in parallel and group alternative recordings | [Core API](docs/api.md) |
 | Play device music and resolve tracks on demand | [MediaStore and Media3](docs/android.md) |
 | Connect a catalog you control | [Provider guide](docs/provider.md) · [Standalone consumer](consumer) |
+
+**Add a source** · [Provider contract](docs/provider.md) · [Copy the template](consumer/src/main/kotlin/example/ExampleProvider.kt) · [Run the checks](consumer/src/main/kotlin/example/Main.kt)
 
 ## Run the sample
 
@@ -49,7 +51,7 @@ The second command needs an emulator or test device. The first produces local ar
 `build/review` and a Maven repository in `build/repository`. Run `./gradlew review` for
 a JVM-only bundle on a machine without an Android SDK.
 
-Install `build/review/qsmcore-0.1.0-beta.1-demo.apk` on Android 8 or later. Play the first track, seek to 9 seconds and tap **Studio**. **Archive** continues one octave lower from the same position.
+Install `build/review/qsmcore-0.2.0-beta.1-demo.apk` on Android 8 or later. Play the first track, seek to 9 seconds and tap **Studio**. **Archive** continues one octave lower from the same position.
 
 ## Add the SDK to an existing project
 
@@ -73,7 +75,7 @@ or higher and a Kotlin compiler compatible with Kotlin 2.2 metadata. The standal
 
 ```kotlin
 dependencies {
-    implementation("app.qsmcore:qsmcore:0.1.0-beta.1")
+    implementation("app.qsmcore:qsmcore:0.2.0-beta.1")
     // For Android use qsmcore-android in place of qsmcore. It includes the JVM SDK.
 }
 ```
