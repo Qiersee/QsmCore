@@ -1,0 +1,10 @@
+<resources>
+    <color name="surface">#0D201F</color>
+    <color name="ink">#F9F5E8</color>
+    <color name="muted">#B0C4BE</color>
+    <color name="accent">#FFAB86</color>
+    <color name="on_accent">#50210E</color>
+    <color name="track">#637D75</color>
+    <color name="selected">#4D3224</color>
+    <bool name="lightBars">false</bool>
+</resources>

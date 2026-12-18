@@ -1,0 +1,81 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="@dimen/gutter"
+        android:paddingTop="6dp" android:paddingBottom="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView style="@style/Heading" android:text="@string/app_name"
+                android:drawableStart="@drawable/mark" android:drawablePadding="9dp"
+                android:gravity="center_vertical" />
+            <TextView android:id="@+id/version" style="@style/Time"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+
+        <app.qsmcore.sample.CoverArt android:id="@+id/cover" android:layout_marginTop="18dp"
+            android:layout_width="match_parent" android:layout_height="@dimen/cover_height" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginTop="16dp">
+            <TextView android:id="@+id/title" style="@style/Heading"
+                android:layout_width="0dp" android:layout_weight="1" android:textSize="29sp"
+                android:text="@string/loading" android:letterSpacing="-0.025" />
+            <Button android:id="@+id/source" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground" android:minHeight="48dp"
+                android:gravity="center" android:drawablePadding="6dp" android:drawableTint="@color/accent"
+                android:paddingHorizontal="6dp" android:textSize="15sp" android:textAllCaps="false"
+                android:textColor="@color/accent" android:visibility="gone" />
+        </LinearLayout>
+        <TextView android:id="@+id/lyric" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="17sp" android:textColor="@color/muted" />
+        <SeekBar android:id="@+id/progress" android:layout_width="match_parent"
+            android:layout_height="48dp" android:paddingHorizontal="6dp"
+            android:progressDrawable="@drawable/timeline" android:minHeight="3dp" android:maxHeight="3dp"
+            android:thumbTint="@color/accent" android:contentDescription="@string/position" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="-8dp">
+            <TextView android:id="@+id/elapsed" style="@style/Time" android:layout_width="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/duration" style="@style/Time" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginTop="6dp">
+            <ImageButton android:id="@+id/shuffle" style="@style/Control" android:src="@drawable/shuffle"
+                android:contentDescription="@string/shuffle_off" android:padding="13dp" android:background="@drawable/mode" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton android:id="@+id/previous" style="@style/Control" android:src="@drawable/previous"
+                android:contentDescription="@string/previous" android:padding="6dp" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton android:id="@+id/play" style="@style/Control"
+                android:layout_height="68dp" android:layout_width="68dp" android:padding="15dp"
+                android:background="@drawable/play_button" android:tint="@color/on_accent"
+                android:src="@drawable/play" android:contentDescription="@string/play" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton android:id="@+id/next" style="@style/Control" android:src="@drawable/next"
+                android:contentDescription="@string/next" android:padding="6dp" />
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <ImageButton android:id="@+id/repeat" style="@style/Control" android:src="@drawable/repeat"
+                android:contentDescription="@string/repeat_off" android:padding="13dp" android:background="@drawable/mode" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_marginTop="18dp">
+            <TextView android:id="@+id/heading" style="@style/Heading" android:layout_width="0dp"
+                android:layout_weight="1" android:text="@string/queue" />
+            <EditText android:id="@+id/query" android:layout_height="wrap_content"
+                android:layout_width="0dp" android:layout_weight="1" android:minHeight="48dp"
+                android:inputType="text" android:imeOptions="actionSearch" android:hint="@string/search"
+                android:saveEnabled="false"
+                android:importantForAutofill="no"
+                android:textColor="@color/ink" android:textColorHint="@color/muted" android:visibility="gone" />
+            <ImageButton android:id="@+id/search" style="@style/Control" android:src="@drawable/search"
+                android:contentDescription="@string/search" android:padding="12dp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/tracks" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp" android:paddingVertical="14dp"
+            android:textColor="@color/muted" android:text="@string/no_results" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

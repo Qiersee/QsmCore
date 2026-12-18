@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="gutter">22dp</dimen>
+    <dimen name="cover_height">174dp</dimen>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <style name="PlayerTheme" parent="PlayerBase">
+        <item name="android:windowLightNavigationBar">@bool/lightBars</item>
+    </style>
+</resources>
